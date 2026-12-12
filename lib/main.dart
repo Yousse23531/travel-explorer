@@ -11,6 +11,8 @@ import 'screens/home_screen.dart';
 
 // ---------- Start the app ----------
 void main() {
+  debugPrint('KEY LENGTH: ${const String.fromEnvironment('RC_API_KEY').length}');
+
   WidgetsFlutterBinding.ensureInitialized();
   runApp(
     // SM-02: all providers are registered once, at the top of the tree.

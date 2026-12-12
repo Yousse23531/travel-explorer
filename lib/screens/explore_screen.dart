@@ -19,18 +19,7 @@ class ExploreScreen extends StatelessWidget {
       appBar: AppBar(title: const Text('Explore')),
       body: Column(
         children: [
-          // ---------- Demo data banner (only when no API key is passed) ----------
-          if (provider.usingSampleData)
-            Container(
-              width: double.infinity,
-              color: Colors.amber.shade200,
-              padding: const EdgeInsets.all(6),
-              child: const Text(
-                'Demo data: no RC_API_KEY was passed.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.black87),
-              ),
-            ),
+
 
           // ---------- MS-02: search bar, filters as you type ----------
           Padding(

@@ -25,7 +25,6 @@ class CountryProvider extends ChangeNotifier {
   bool get loading => _loading;
   ApiException? get error => _error;
   bool get hasData => _countries.isNotEmpty;
-  bool get usingSampleData => CountryService.usingSampleData;
   String get region => _region;
   SortBy get sortBy => _sortBy;
 

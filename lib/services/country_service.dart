@@ -7,7 +7,6 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../models/country.dart';
-import 'sample_countries.dart';
 
 // ---------- Error types shown to the user (DH-03) ----------
 enum ApiErrorType { noInternet, serverDown, invalidKey, quota, empty, unknown }
@@ -26,25 +25,24 @@ class CountryService {
   // The key is passed at run time:
   //   flutter run --dart-define=RC_API_KEY=your_key
   // It is NEVER written in the code.
-  static const String _apiKey = String.fromEnvironment('rc_live_d9fd9c82019d425abd9710fa85763541');
+  static const String _apiKey = String.fromEnvironment('RC_API_KEY');
 
   static const String _baseUrl = 'https://api.restcountries.com/countries/v5';
   static const String _fields =
       'names.common,codes.alpha_2,flag.url_png,capitals,region,population,'
       'currencies,coordinates,area.kilometers';
 
-  // True when there is no key: the app then uses the demo data.
-  static bool get usingSampleData => _apiKey.isEmpty;
+
 
   final http.Client _client;
   CountryService({http.Client? client}) : _client = client ?? http.Client();
 
   // ---------- Load all countries (3 pages of 100 max) ----------
   Future<List<Country>> fetchCountries() async {
-    // No key yet: return demo data so the rest of the app can be built.
-    if (usingSampleData) {
-      await Future.delayed(const Duration(milliseconds: 600));
-      return sampleCountriesJson.map(Country.fromJson).toList();
+    // No key passed: fail with a clear message, without calling the API.
+    if (_apiKey.isEmpty) {
+      throw const ApiException(ApiErrorType.invalidKey,
+          'No API key. Run the app with --dart-define=RC_API_KEY=your_key');
     }
 
     try {
